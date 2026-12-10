@@ -13,7 +13,10 @@
 <script src="data/frag-sprite.js"></script>
 <script>
 (async function () {
-  const w = new URLSearchParams(location.search).get('w') || '中国';
+  const params = new URLSearchParams(location.search);
+  const w = params.get('w');
+  // 目录入口 /ci 会被 Netlify pretty URL 解析到本页；无参数时回列表页
+  if (!w) { location.replace('ci/index.html'); return; }
   document.title = w + '五笔怎么打？86/98/新世纪编码与拆分';
   const load = (src) => new Promise((ok, bad) => {
     const s = document.createElement('script');

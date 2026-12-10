@@ -13,7 +13,10 @@
 <script src="data/frag-sprite.js"></script>
 <script>
 (async function () {
-  const ch = new URLSearchParams(location.search).get('c') || '狗';
+  const params = new URLSearchParams(location.search);
+  const ch = params.get('c');
+  // 目录入口 /char 会被 Netlify pretty URL 解析到本页；无参数时回列表页
+  if (!ch) { location.replace('char/index.html'); return; }
 
   // 有静态完整页就直接跳过去（版式与单字页一致）
   const staticTarget = 'char/' + encodeURIComponent(ch) + '.html';
