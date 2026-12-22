@@ -1323,6 +1323,14 @@ html.theme-light .wubi-version-btn.active {
     <a href="char/" style="background:#2f6f8f;color:#fff;padding:6px 11px;border-radius:8px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.15)">全部单字</a>
     <a href="ci/" style="background:#a33c2f;color:#fff;padding:6px 11px;border-radius:8px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.15)">全部词组</a>
     <a href="practice.html" style="background:#2f6f8f;color:#fff;padding:6px 11px;border-radius:8px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.15)">词组练习</a>
+    <button id="btn-zaozi-toggle" type="button" title="打开五笔造字工具" style="background:#5b6b7c;color:#fff;padding:6px 11px;border:none;border-radius:8px;cursor:pointer;font:inherit;box-shadow:0 2px 6px rgba(0,0,0,.15)">造字工具</button>
+</div>
+<div id="zaozi-overlay" style="position:fixed;inset:0;z-index:10000;background:#000;display:none;flex-direction:column;font-family:'Segoe UI',system-ui,sans-serif">
+    <div style="height:34px;flex:none;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px">
+        <span>五笔造字工具</span>
+        <button id="btn-zaozi-close" type="button" style="background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer;font-family:inherit">关闭 ✕</button>
+    </div>
+    <iframe id="zaozi-frame" title="五笔造字工具" style="flex:1 1 auto;width:100%;height:calc(100% - 34px);border:0;background:#eef1f5"></iframe>
 </div>
 <script src="data/wubi86.js"></script>
 <script src="data/wubi98.js"></script>
@@ -2960,6 +2968,43 @@ document.addEventListener('fullscreenchange', function () {
 })();
 </script>
 
+<script>
+// 五笔造字工具：懒加载全屏浮层（首次点击才加载 iframe，关闭后保留实例）
+(function () {
+    var overlay = document.getElementById('zaozi-overlay');
+    var toggle = document.getElementById('btn-zaozi-toggle');
+    var closeBtn = document.getElementById('btn-zaozi-close');
+    var frame = document.getElementById('zaozi-frame');
+    if (!overlay || !toggle || !closeBtn || !frame) return;
+    var prevOverflow = '';
+    function openOverlay() {
+        if (!frame.getAttribute('src')) {
+            frame.setAttribute('src', '20261016char-builderV1.4.html');
+        }
+        prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        overlay.style.display = 'flex';
+    }
+    function closeOverlay() {
+        overlay.style.display = 'none';
+        document.body.style.overflow = prevOverflow;
+    }
+    toggle.addEventListener('click', openOverlay);
+    closeBtn.addEventListener('click', closeOverlay);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.style.display !== 'none') closeOverlay();
+    });
+    frame.addEventListener('load', function () {
+        try {
+            if (frame.contentDocument) {
+                frame.contentDocument.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') closeOverlay();
+                });
+            }
+        } catch (e) {}
+    });
+})();
+</script>
 <script src="data/file-link-shim.js"></script>
 </body>
 </html>
