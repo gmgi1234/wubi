@@ -21,35 +21,39 @@ body {
     background-image: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
     color: #eee;
     min-height: 100vh;
-    padding: 10px 20px 20px 20px;
+    padding: 8px 16px;
     margin: 0;
     transition: background-color 0.4s ease, color 0.4s ease;
 }
 .container { max-width: 68.75rem; margin: 0 auto; }
-/* 为固定标题（含版本切换按钮）预留垂直空间，避免压住文章模式 */
-@media (min-width: 801px) {
-    .container { padding-top: 132px; }
-}
+/* 标题已移到左下角固定条：顶部只留极小间距，底部空间由脚本按标题实际高度预留 */
+.container { padding-top: 6px; }
 h1 { text-align: left; font-size: 1.625rem; margin-bottom: 0.25rem; color: #c8c8ff; }
 .subtitle { text-align: left; font-size: 0.8125rem; color: #888; margin-bottom: 0; }
 .app-version { margin-left: 0.5rem; color: #667eea; font-weight: 600; letter-spacing: 0.02em; }
-/* 标题独立容器 - 固定在页面最左侧 */
+/* 标题独立容器 - 固定在页面左下角 */
 .title-container {
     position: fixed;
-    left: 20px;
-    top: 20px;
+    left: 16px;
+    bottom: 8px;
+    top: auto;
     z-index: 100;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 2px 8px;
+    max-width: calc(100vw - 32px);
 }
 .title-container h1 {
-    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin-bottom: 0;
 }
 .title-container .subtitle {
     flex-basis: 100%;
+    font-size: 0.75rem;
+    line-height: 1.3;
 }
 
 /* 输入区 */
@@ -80,13 +84,13 @@ h1 { text-align: left; font-size: 1.625rem; margin-bottom: 0.25rem; color: #c8c8
 /* SVG 容器 */
 .char-display {
     display: flex; flex-direction: column; align-items: center;
-    gap: 6px;
+    gap: 4px;
 }
 .svg-wrap {
-    background: #fff; border-radius: 1rem; padding: 0.75rem;
+    background: #fff; border-radius: 1rem; padding: 0.6rem;
     box-shadow: 0 8px 32px rgba(0,0,0,0.4); position: relative;
 }
-#char-svg { width: 22rem; height: 22rem; display: block; }
+#char-svg { width: 20rem; height: 20rem; display: block; }
 .stroke-nav {
     display: flex; gap: 8px; align-items: center; margin: 0;
 }
@@ -292,81 +296,153 @@ h1 { text-align: left; font-size: 1.625rem; margin-bottom: 0.25rem; color: #c8c8
 .wubi-keyboard {
     background: rgba(30,30,60,0.8);
     border-radius: 12px;
-    padding: 8px;
-    margin-top: 20px;
+    padding: 6px;
+    margin-top: 6px;
     position: relative;
+}
+/* 桌面端：键盘加宽到 82.5rem（1320px，容器两侧各借 110px），键更宽、字根更大 */
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+    .wubi-keyboard { width: 82.5rem; max-width: none; margin-left: calc((68.75rem - 82.5rem) / 2); }
 }
 .keyboard-row {
     display: flex;
     justify-content: center;
-    gap: 4px;
-    margin-bottom: 4px;
+    gap: 3px;
+    margin-bottom: 3px;
 }
 .key {
     flex: 1;
-    max-width: 5.5rem;
+    max-width: 8rem;
     min-width: 3.5rem;
-    height: 6.5rem;
+    height: 8.8rem;
     background: #3a3a5a;
     border: 2px solid #555;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding-top: 2px;
+    justify-content: space-between;
+    padding: 5px 2px 4px;
     transition: all 0.2s;
+    overflow: hidden;
 }
+/* 五区淡色标记（按区首数字着色；Z 键不标）：1横红 2竖绿 3撇蓝 4捺金 5折紫 */
+.key.zone-1 { background: #52333f; border-color: #7a5060; }
+.key.zone-2 { background: #2f4a3f; border-color: #4a7562; }
+.key.zone-3 { background: #30456d; border-color: #4b6a9e; }
+.key.zone-4 { background: #4e402c; border-color: #7a6644; }
+.key.zone-5 { background: #42376f; border-color: #6657a6; }
+html.theme-light .key.zone-1 { background: #fdeceb; border-color: #f3cfcc; }
+html.theme-light .key.zone-2 { background: #e8f4ec; border-color: #c8e2d2; }
+html.theme-light .key.zone-3 { background: #e8f0fc; border-color: #c6d8f0; }
+html.theme-light .key.zone-4 { background: #fcf3e3; border-color: #efdcbb; }
+html.theme-light .key.zone-5 { background: #f0ecfb; border-color: #d8cff0; }
 .key.active {
     transform: scale(1.05);
     border-width: 3px;
 }
-.key-hint-wrap {
+/* 字根区：对照字根表按行排列（每行若干字根，行内居中） */
+.key-roots {
     flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+}
+.key-root-line {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 1px;
     width: 100%;
-    overflow: hidden;
+    white-space: nowrap;
 }
-.key-hint {
-    font-size: 0.65rem;
-    color: #aaa;
-    text-align: center;
-    line-height: 1.3;
-    padding: 0 2px;
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    word-break: break-all;
-    margin-bottom: 0;
+.key-root {
+    font-family: 'KaiTi', '楷体', 'STKaiti', serif;
+    /* 字号由 JS 按每键字根数量写入 --kr-fs（字根少的键放大、多的键缩小） */
+    font-size: var(--kr-fs, 1.2rem);
     font-weight: bold;
+    color: #ddd;
+    line-height: 1.05;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    flex: 0 0 auto;
 }
-.key-top {
+/* 五区「区首字根」（一 G、二 F、三 D、丨 H、刂 J、川 K、四竖 L、丿 T、𰀪 R、彡 E、丶 Y、⺀ U、氵 I、灬 O、𡿨 N、巜 B、巛 V）用强调色显示 */
+.key-root.kb-keyroot {
+    color: #FFD54F;
+}
+/* 键面里的复合字根字形与汉字同宽（1em），不额外占位 */
+.key-roots .key-root svg.frag {
+    width: 1em;
+    height: 1em;
+    margin: 0;
+    vertical-align: -0.12em;
+}
+/* 98/新世纪版字根多的键（每行 5 个 / 7 个）：行内间距收紧（字号由 --kr-fs 控制） */
+.key-roots.kb-dense-5 .key-root-line { gap: 1px; }
+.key-roots.kb-dense-7 .key-root-line { gap: 1px; }
+.key-roots.kb-dense-7 { gap: 1px; }
+/* 键底：一级简码（黑圆）+ 区位号 + 字母 */
+.key-foot {
     display: flex;
     align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    flex-shrink: 0;
+}
+.key-jm {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-family: 'KaiTi', '楷体', serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.key-name {
+    font-family: 'KaiTi', '楷体', 'STKaiti', serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ddd;
+    line-height: 1;
+}
+.key-code {
+    font-size: 0.62rem;
+    color: #999;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1;
+    white-space: nowrap;
+}
+/* Z 键：万能学习键 */
+.key-z {
     justify-content: center;
     gap: 4px;
-    margin-bottom: 0;
-    margin-top: 0;
-    flex-shrink: 0;
-    width: 100%;
 }
-.key-letter {
+.key-z-letter {
     font-size: 2rem;
     font-weight: bold;
     font-family: 'Courier New', monospace;
+    color: #aaa;
+    line-height: 1;
 }
-.key-jianma {
-    font-size: 1.3rem;
-    color: #4FC3F7;
-    font-family: 'KaiTi', '楷体', serif;
-}
-.key-name {
-    font-size: 1.3rem;
-    color: #66BB6A;
-    font-family: 'KaiTi', '楷体', serif;
+.key-z-label {
+    font-size: 0.62rem;
+    color: #999;
+    line-height: 1.2;
+    text-align: center;
 }
 
 /* ========== 跨屏幕自适应缩放 ========== */
@@ -424,6 +500,10 @@ body {
 .side-panel-right.collapsed {
     transform: translateY(-50%) translateX(260px);
 }
+/* 桌面端：字库面板停靠在键盘上方（top/高度由脚本按键盘位置设置），不遮挡键盘 */
+.side-panel.side-dock { top: 8px; transform: none; }
+.side-panel-left.side-dock.collapsed { transform: translateX(-260px); }
+.side-panel-right.side-dock.collapsed { transform: translateX(260px); }
 .side-panel-header {
     display: flex;
     align-items: center;
@@ -624,7 +704,7 @@ body {
     body { padding: 6px 8px 8px 8px; }
 
     /* 标题改为 static，不固定定位 */
-    .title-container { position: static; left: auto; top: auto; padding: 4px 0 6px 0; }
+    .title-container { position: static; left: auto; top: auto; bottom: auto; padding: 4px 0 6px 0; }
     h1 { font-size: 1.05rem; }
     .subtitle { font-size: 0.7rem; }
     /* 主题切换按钮：手机端更紧凑 */
@@ -669,13 +749,24 @@ body {
     /* 键盘缩小 */
     .wubi-keyboard { padding: 5px; margin-top: 8px; }
     .keyboard-row { gap: 2px; margin-bottom: 2px; }
-    .key { min-width: 28px; max-width: 38px; height: 52px; border-width: 1px; }
+    .wubi-keyboard { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .keyboard-row { justify-content: flex-start; }
+    #kb-row-2 { margin-left: 26px; }
+    #kb-row-3 { margin-left: 78px; }
+    .key { flex: 0 0 52px; min-width: 52px; max-width: 52px; height: 84px; border-width: 1px; padding: 2px 1px; }
     .key.active { border-width: 2px; }
-    .key-top { margin-bottom: 1px; gap: 2px; }
-    .key-letter { font-size: 0.75rem; }
-    .key-jianma { font-size: 0.7rem; }
-    .key-name { font-size: 0.7rem; }
-    .key-hint { font-size: 0.42rem; line-height: 1.1; }
+    .key-roots { gap: 1px; --kr-fs: 0.6rem !important; }
+    .key-root-line { gap: 1px; }
+    .key-roots.kb-key-n { --kr-fs: 0.54rem !important; }
+    .key-roots.kb-dense-5 { --kr-fs: 0.42rem !important; }
+    .key-roots.kb-dense-7 { --kr-fs: 0.34rem !important; }
+    .key-root { line-height: 1.05; }
+    .key-foot { gap: 2px; }
+    .key-jm { width: 0.72rem; height: 0.72rem; font-size: 0.46rem; }
+    .key-name { font-size: 0.85rem; }
+    .key-code { font-size: 0.34rem; }
+    .key-z-letter { font-size: 0.9rem; }
+    .key-z-label { font-size: 0.36rem; }
 
     /* 字库切换按钮缩小 */
     .lib-toggle { width: 32px; height: 32px; font-size: 14px; top: 6px; right: 6px; }
@@ -1159,6 +1250,11 @@ html.theme-light .key.active {
     border-width: 3px;
 }
 html.theme-light .key-letter { color: #000; }
+html.theme-light .key-name { color: #000; }
+html.theme-light .key-root { color: #000; }
+html.theme-light .key-root.kb-keyroot { color: #D84315; }
+html.theme-light .key-z-letter { color: #000; }
+html.theme-light .key-code, html.theme-light .key-area, html.theme-light .key-z-label { color: #666; }
 html.theme-light .key-hint { color: #000 !important; }
 
 /* 文章模式面板 */
@@ -1316,7 +1412,7 @@ html.theme-light .wubi-version-btn.active {
     padding: 2px;
 }
 /* 行内小图（「字根：」行、键盘提示）统一按字号缩放并垂直对齐，避免高低不平 */
-.root-table-line svg.frag, .key-hint svg.frag, .root-kouju svg.frag {
+.root-table-line svg.frag, .key-hint svg.frag, .key-root svg.frag, .root-kouju svg.frag {
     width: 1.05em; height: 1.05em; vertical-align: -0.2em; margin: 0 1px;
     display: inline-block; flex: none;
 }
@@ -1424,6 +1520,17 @@ html.theme-light .wubi-version-btn.active {
                 if (cleared > 0 && typeof loadAndRender === 'function' && typeof currentChar !== 'undefined' && currentChar
                     && dataSource[currentChar] === undefined) {
                     try { loadAndRender(currentChar); } catch (e2) {}
+                }
+                // 多字拆分卡片/三版对比面板同理：CDN 字形笔画顺序与本地拆分不一致会导致着色错位，
+                // 清缓存后必须一起用 bundle 数据重渲（原来只重渲大框，小框会一直停在错位配色）
+                if (cleared > 0) {
+                    if (typeof multiCharList !== 'undefined' && multiCharList && multiCharList.length > 0
+                        && typeof renderMultiCharCards === 'function') {
+                        try { renderMultiCharCards(multiCharList.slice(), (typeof activeWubiVersion !== 'undefined' ? activeWubiVersion : undefined), true); } catch (e3) {}
+                    }
+                    if (typeof compareModeActive !== 'undefined' && compareModeActive && typeof renderCompareMode === 'function') {
+                        try { renderCompareMode(); } catch (e4) {}
+                    }
                 }
             }
         } catch(e) { /* cachedData 尚未初始化，跳过清除 */ }
@@ -1559,7 +1666,7 @@ html.theme-light .wubi-version-btn.active {
 
     <!-- 五笔键盘 -->
     <div class="wubi-keyboard" id="wubi-keyboard">
-        <h3 id="kb-title" style="text-align:center;margin-bottom:10px;font-size:14px;color:#aaa;">⌨️ 五笔86键盘</h3>
+        <h3 id="kb-title" style="text-align:center;margin-bottom:6px;font-size:13px;color:#aaa;">五笔字根表86版</h3>
         <div class="keyboard-row" id="kb-row-1"></div>
         <div class="keyboard-row" id="kb-row-2"></div>
         <div class="keyboard-row" id="kb-row-3"></div>

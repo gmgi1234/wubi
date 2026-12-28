@@ -42,21 +42,38 @@
  .zicap .rg { width:22px; height:22px; vertical-align:-5px; fill:currentColor; }
  .zicap .none { color:#b3a99a; font-size:15px; }
  .rule { text-align:center; font-size:13px; color:var(--muted); margin:2px 0 0; }
- .kbwrap { margin:10px auto 2px; width:100%; max-width:920px; }
+ .kbwrap { margin:10px auto 2px; width:100%; max-width:1320px; }
  .kbbox { overflow-x:auto; padding-bottom:4px; }
- .kb { display:flex; flex-direction:column; gap:6px; width:100%; }
+ .kb { display:flex; flex-direction:column; gap:3px; width:100%; }
  .kb-title { text-align:center; font-size:12px; color:var(--muted); margin-bottom:2px; }
- .kb-row { display:flex; justify-content:center; gap:6px; width:100%; }
- .kb-row.r2 { padding:0 6%; }
- .kb-row.r3 { padding:0 15%; }
- .kb-key { flex:1 1 0; min-width:0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:3px 2px 4px; cursor:pointer; font-family:inherit; color:var(--ink); text-align:center; }
+ .kb-row { display:flex; justify-content:center; gap:3px; width:100%; }
+ .kb-key { flex:1 1 0; max-width:8rem; min-width:3.5rem; height:9.4rem; background:#fff; border:1px solid var(--line); border-radius:8px; padding:5px 2px 4px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; overflow:hidden; cursor:pointer; font-family:inherit; color:var(--ink); text-align:center; }
+ .kb-key.kb-zone-1 { background:#fdeceb; border-color:#f3cfcc; }
+ .kb-key.kb-zone-2 { background:#e8f4ec; border-color:#c8e2d2; }
+ .kb-key.kb-zone-3 { background:#e8f0fc; border-color:#c6d8f0; }
+ .kb-key.kb-zone-4 { background:#fcf3e3; border-color:#efdcbb; }
+ .kb-key.kb-zone-5 { background:#f0ecfb; border-color:#d8cff0; }
  .kb-key.on { border-color:var(--accent); box-shadow:0 0 0 2px rgba(163,60,47,.13); }
- .kb-pill { display:flex; align-items:center; justify-content:center; gap:1px; border:1px solid var(--line); border-radius:999px; background:#fdfbf6; padding:1px 2px; }
- .kb-pill .kj { font-size:10px; color:var(--muted); }
- .kb-pill .kl { font-size:13px; color:var(--accent); font-family:ui-monospace,Consolas,monospace; }
- .kb-pill .kn { font-size:10px; color:var(--muted); }
+ .kb-key.hl { border-color:currentColor; box-shadow:0 0 0 1px currentColor inset; }
+ .kb-key.hl .kb-name { font-weight:700; }
+ .kb-key.hl .kb-root { color:inherit; }
+ .kb-key.multi { background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)), var(--split); }
+ .kb-roots { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; overflow:hidden; --kr-fs:1.2rem; }
+ .kb-root-line { display:flex; align-items:center; justify-content:center; gap:1px; width:100%; white-space:nowrap; }
+ .kb-root { font-family:'KaiTi','楷体','STKaiti',serif; font-size:var(--kr-fs); font-weight:bold; color:#5a4f45; line-height:1.05; display:inline-flex; align-items:center; justify-content:center; min-width:0; flex:0 0 auto; }
+ .kb-root.kb-keyroot { color:#b3261e; }
+ .kb-key.hl .kb-root.kb-keyroot { color:#b3261e; }
+ .kb-root svg.rg { width:1em; height:1em; vertical-align:-0.12em; }
+ .kb-foot { display:flex; align-items:center; justify-content:center; gap:3px; width:100%; flex-shrink:0; }
+ .kb-jm { width:1.3rem; height:1.3rem; border-radius:50%; background:#2a2320; color:#fff; font-family:'KaiTi','楷体',serif; font-size:0.9rem; font-weight:bold; line-height:1; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+ .kb-name { font-family:'KaiTi','楷体','STKaiti',serif; font-size:1.6rem; font-weight:bold; color:inherit; line-height:1; }
+ .kb-code { font-size:0.62rem; color:var(--muted); font-family:'Segoe UI',Arial,sans-serif; line-height:1; white-space:nowrap; }
+ .kb-key.kb-z { justify-content:center; gap:4px; }
+ .kb-z-letter { font-size:2rem; font-weight:bold; font-family:'Courier New',monospace; color:var(--muted); line-height:1; }
+ .kb-z-label { font-size:0.62rem; color:var(--muted); line-height:1.2; }
+ .kb-roots.kb-dense-5 .kb-root-line, .kb-roots.kb-dense-7 .kb-root-line { gap:1px; }
+ .kb-roots.kb-dense-7 { gap:1px; }
  .rg { width:11px; height:11px; vertical-align:-2px; display:inline-block; }
- .kb-roots { display:block; margin-top:2px; font-size:9px; line-height:1.2; color:#9b9184; word-break:break-all; }
  .kbhint { text-align:center; font-size:11px; color:var(--muted); margin-top:2px; }
  .charcell { text-align:center; }
  .zislot { display:inline-block; border:1px solid var(--line); border-radius:10px; background:#fff; padding:6px; width:var(--zi,150px); height:var(--zi,150px); flex:0 0 auto; }
@@ -94,19 +111,65 @@
    main { margin:12px; padding:16px; }
    .zi-svg { width:100%; height:100%; }
    .wordbox { --zi:110px; --zgap:10px; }
-   .kb { min-width: 760px; }
+   .kb { min-width: 1094px; }
    .kbbox { -webkit-overflow-scrolling: touch; }
-   .kb-roots { font-size:10px; line-height:1.15; }
    .kbhint { font-size:10px; }
  }
- .kb-key.hl { border-color: currentColor; box-shadow: 0 0 0 1px currentColor inset; }
- .kb-key.hl .kl, .kb-key.hl .kj { font-weight: 700; }
- .kb-key.multi .kb-pill { background: var(--split); }
- .kb-roots .rg { width: 20px; height: 20px; vertical-align: -4px; fill: currentColor; }
- .statbar { position:fixed; left:16px; bottom:16px; z-index:30; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:6px 14px; box-shadow:0 2px 10px rgba(0,0,0,.06); margin:0; }
+ .statbar { display:flex; gap:16px; color:var(--muted); font-size:14px; padding:2px 0 6px; border-bottom:1px dashed var(--line); margin:0; }
  .wordblock { border:1px solid var(--line); border-radius:14px; padding:14px 16px 10px; margin:16px auto 6px; max-width:760px; background:var(--paper); }
  .wordblock .wordbox { margin:0; }
  .wordblock .codline { margin-top:6px; }
+
+ /* ===== 桌面端一屏布局：整页固定视口高度，键盘区吃掉剩余空间 ===== */
+ @media (min-width: 861px) {
+   html, body { height:100%; }
+   body { display:flex; flex-direction:column; overflow:hidden; }
+   header { flex:0 0 auto; padding:5px 18px; font-size:13px; line-height:1.5; }
+   .layout { flex:1 1 auto; min-height:0; align-items:stretch; }
+   aside { position:static; align-self:stretch; width:236px; flex:0 0 236px; height:auto; min-height:0; overflow-y:auto; padding:10px 12px 10px 16px; }
+   .side-head { margin-bottom:6px; font-size:13px; }
+   .side-body h1 { font-size:18px; }
+   .side-body .sub { font-size:12px; margin-bottom:4px; line-height:1.4; }
+   .side-body .bar { margin:7px 0; gap:4px; }
+   .side-body .lab { font-size:12px; margin-bottom:0; }
+   .chip { padding:3px 9px; font-size:12px; line-height:1.5; }
+   .side-body hr { margin:8px 0; }
+   .jumpbar { padding:2px 0 6px; }
+   #jumpInput { padding:5px 9px; font-size:13px; border-radius:8px; }
+   .side-end { padding:2px 0; }
+   .side-end #endBtn { padding:5px 12px; }
+   main { display:flex; flex-direction:column; min-height:0; height:auto; margin:8px auto; padding:6px 22px; overflow:hidden; }
+   #play { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+   #result { flex:1 1 auto; min-height:0; overflow-y:auto; }
+   .statbar { flex:0 0 auto; position:static; font-size:13px; padding:0 0 4px; background:transparent; border:0; border-bottom:1px dashed var(--line); border-radius:0; box-shadow:none; }
+   .wordblock { flex:0 0 auto; width:100%; margin:4px auto 0; padding:6px 14px 4px; }
+   .zicap { font-size:12px; line-height:1.25; }
+   .zicap .r { font-size:16px; }
+   .zicap .l { font-size:13px; }
+   .rule { flex:0 0 auto; margin:0; font-size:12px; line-height:1.6; }
+   .inputwrap { flex:0 0 auto; margin:6px 0 4px; }
+   #typeInput { font-size:24px; padding:5px 12px; }
+   .kbwrap { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; margin:4px auto 0; }
+   .kbbox { flex:1 1 auto; min-height:0; display:flex; overflow-y:hidden; padding-bottom:2px; }
+   .kb { flex:1 1 auto; height:100%; min-height:0; }
+   .kb-row { flex:1 1 0; min-height:0; }
+   .kb-key { height:auto; min-height:0; min-width:2.6rem; padding:3px 2px; }
+   .kb-jm { width:1.2rem; height:1.2rem; font-size:0.82rem; }
+   .kb-name { font-size:clamp(1.05rem, 2.3vh, 1.6rem); }
+   .kb-z-letter { font-size:1.7rem; }
+   .kbhint { flex:0 0 auto; margin-top:1px; font-size:11px; line-height:1.3; }
+   footer { flex:0 0 auto; padding:3px 0 4px; font-size:11px; line-height:1.4; }
+ }
+ /* 矮屏（如 1366x768 去掉浏览器栏后约 650px 高）：进一步压缩非练习区，把高度让给键盘 */
+ @media (min-width: 861px) and (max-height: 700px) {
+   header { padding:3px 18px; }
+   main { margin:4px auto; padding:4px 22px; }
+   .wordblock { margin-top:2px; padding:4px 14px 2px; }
+   .inputwrap { margin:3px 0 2px; }
+   #typeInput { font-size:22px; padding:4px 12px; }
+   .kbhint { font-size:10px; }
+   footer { display:none; }
+ }
 </style>
 </head><body>
 <header><a href="./">五笔字根 · 笔画着色</a><span><a href="char/">全部单字</a>　<a href="ci/">全部词组</a>　<a href="./">回首页</a></span></header>
@@ -175,7 +238,7 @@
     <div class="rule" id="ruleline"></div>
 
     <div class="inputwrap"><input id="typeInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里打出词组"></div>
-    <div class="kbwrap"><div class="kbbox"><div class="kb" id="kb"></div></div><div class="kbhint">左右滑动看全键盘 · 点键输入该码</div></div>
+    <div class="kbwrap"><div class="kbbox"><div class="kb" id="kb"></div></div><div class="kbhint">点键输入该码，也可直接用键盘打字</div></div>
 
     
   </div>
@@ -620,6 +683,129 @@
   // 字根键盘：数据取自 data/wubi_roots_all.js，随版本切换
   var JIANMA = { G: '一', F: '地', D: '在', S: '要', A: '工', H: '上', J: '是', K: '中', L: '国', M: '同', T: '和', R: '的', E: '有', W: '人', Q: '我', Y: '主', U: '产', I: '不', O: '为', P: '这', N: '民', B: '了', V: '发', C: '以', X: '经' };
   var KB_LAYOUT = [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'], ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'], ['Z', 'X', 'C', 'V', 'B', 'N', 'M']];
+  // 键位区位号（横1/竖2/撇3/捺4/折5 区，每区 1~5 位），三版通用
+  var KB_AREA = { G: '11', F: '12', D: '13', S: '14', A: '15', H: '21', J: '22', K: '23', L: '24', M: '25', T: '31', R: '32', E: '33', W: '34', Q: '35', Y: '41', U: '42', I: '43', O: '44', P: '45', N: '51', B: '52', V: '53', C: '54', X: '55' };
+  // 86版键盘字根分行布局（与首页 index.html 的 KB_ROOT_LINES_86 一致；条目均取自该键 WUBI_ROOT_TABLE_86）
+  var KB_ROOT_LINES_86 = {
+    Q: [['金', '钅', '[鱼头]', '儿'], ['勹', '[犭前]', '乂', '𠂊'], ['夕', '⺈', '𠚤', '𫶧']],
+    W: [['人', '亻'], ['八', '[祭头]', '癶']],
+    E: [['月', '冃', '[舟底]', '用'], ['彡', '爫', '乃', '豕'], ['𧘇', '𧰨', '[豸头]']],
+    R: [['白', '手', '龵', '扌'], ['𰀪', '𠂆', '[牛前]'], ['斤']],
+    T: [['禾', '竹', '⺮'], ['丿', '𠂉'], ['夂', '攵', '彳']],
+    Y: [['言', '讠', '文', '方'], ['丶', '亠', '[京头]'], ['广', '[隹右]']],
+    U: [['立', '六', '[立头]', '辛'], ['⺀', '冫', '丬', '丷'], ['疒', '门', '䒑']],
+    I: [['氵', '水', '氺', '[水侧]'], ['[氺侧]', '⺍', '[兴头]'], ['小', '⺌', '[光头]']],
+    O: [['火', '[虛底头]'], ['灬', '米']],
+    P: [['之', '辶', '廴'], ['冖', '宀', '[衣示旁]']],
+    A: [['工', '匚'], ['廾', '艹', '廿', '卄'], ['七', '弋', '戈']],
+    S: [['木', '丁'], ['西']],
+    D: [['大', '犬', '古', '石'], ['三', '[羊后]', '[镸头]', '镸'], ['厂', '丆', '𠂇', '[尤前]']],
+    F: [['土', '士', '干'], ['二', '[革后]', '十'], ['雨', '寸']],
+    G: [['王', '龶'], ['一'], ['五', '戋']],
+    H: [['目', '[具头]'], ['丨', '卜', '⺊', '[虍头]'], ['上', '止', '龰', '[皮前]']],
+    J: [['日', '曰', '早', '𫩏'], ['刂', '〢'], ['虫']],
+    K: [['口'], ['川']],
+    L: [['[四竖]', '田', '甲', '囗'], ['四', '罒', '𡆧', '皿'], ['车', '力']],
+    M: [['山', '由', '贝'], ['冂', '[骨头]', '几']],
+    N: [['𡿨', '已', '己', '巳'], ['コ', '乙', '尸'], ['心', '忄', '⺗', '羽']],
+    B: [['子', '孑', '了'], ['巜', '也', '耳'], ['阝', '卩', '㔾', '凵']],
+    V: [['女', '刀', '九'], ['巛'], ['彐', '臼']],
+    C: [['又', 'ス', '龴', '厶'], ['巴', '马']],
+    X: [['纟', '幺', '糹'], ['[母框]', '弓'], ['匕', '𠤎']]
+  };
+  // 五区「区首字根」（一 G、二 F、三 D、丨 H、刂 J、川 K、四竖 L、丿 T、𰀪 R、彡 E、丶 Y、⺀ U、氵 I、灬 O、𡿨 N、巜 B、巛 V）用强调色显示
+  var KB_KEY_ROOTS = new Set(['一', '二', '三', '丨', '刂', '川', '[四竖]', '丿', '𰀪', '彡', '丶', '⺀', '氵', '灬', '𡿨', '巜', '巛']);
+  // 按每行字根数 + 行数估算最大可用字号（与首页 app.js 的 kbRootFontSize 一致）
+  var KB_FS_BY_COUNT = { 1: 2.4, 2: 2.0, 3: 1.64, 4: 1.34, 5: 1.08, 6: 0.92, 7: 0.74, 8: 0.66 };
+  function kbRootFontSize(lines) {
+    var perLine = lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    var rows = lines.length;
+    var byWidth = KB_FS_BY_COUNT[Math.min(perLine, 8)] || 0.6;
+    var byHeight = rows <= 2 ? 2.0 : rows === 3 ? 1.64 : rows === 4 ? 1.25 : rows === 5 ? 1.0 : 0.84;
+    return Math.min(byWidth, byHeight);
+  }
+  function kbTokens(str) {
+    var cps = Array.from(String(str || '')), out = [];
+    for (var i = 0; i < cps.length; i++) {
+      if (cps[i] === '[') {
+        var name = ''; i++;
+        while (i < cps.length && cps[i] !== ']') { name += cps[i]; i++; }
+        out.push('[' + name + ']');
+      } else if (cps[i] !== ']' && cps[i] !== ' ') out.push(cps[i]);
+    }
+    return out;
+  }
+  // 86版按字根表分行；98/新世纪按字根表顺序分行（>12 个每行 5 个、>20 个每行 7 个）
+  function kbRootLines(key, v, table) {
+    if (v === '86' && KB_ROOT_LINES_86[key]) return KB_ROOT_LINES_86[key];
+    var toks = kbTokens(table[key] || '');
+    if (!toks.length) return [];
+    var perLine = 4, bestFit = 0;
+    for (var p = 4; p <= 8; p++) {
+      var rows = Math.ceil(toks.length / p);
+      var gapY = p >= 7 ? 1 : 2;
+      var fsW = (119 - (p - 1)) / p;
+      var fsH = (111 - (rows - 1) * gapY) / (rows * 1.05);
+      var fit = Math.min(fsW, fsH);
+      if (fit > bestFit + 0.01) { bestFit = fit; perLine = p; }
+    }
+    var lines = [];
+    for (var i = 0; i < toks.length; i += perLine) lines.push(toks.slice(i, i + perLine));
+    return lines;
+  }
+  // 动态自适应字号：按每个键字根区实际可用宽高放大字根（上限 2.6rem），不超出键位边界
+  function fitKeyboardRoots() {
+    var keys = document.querySelectorAll('.kb-key:not(.kb-z)');
+    for (var ki = 0; ki < keys.length; ki++) {
+      var roots = keys[ki].querySelector('.kb-roots');
+      if (!roots) continue;
+      var lines = roots.querySelectorAll('.kb-root-line');
+      var spansAll = roots.querySelectorAll('.kb-root');
+      if (!lines.length || !spansAll.length) continue;
+      var availW = roots.clientWidth, availH = roots.clientHeight;
+      if (!availW || !availH) continue;
+      var scale = roots.offsetWidth ? roots.getBoundingClientRect().width / roots.offsetWidth : 1;
+      var curFs = parseFloat(getComputedStyle(spansAll[0]).fontSize) || 16;
+      var rowGap = parseFloat(getComputedStyle(roots).rowGap) || 0;
+      var sumH = 0, fsW = Infinity;
+      for (var li = 0; li < lines.length; li++) {
+        var spans = lines[li].querySelectorAll('.kb-root');
+        if (!spans.length) continue;
+        var colGap = parseFloat(getComputedStyle(lines[li]).columnGap) || 0;
+        var w = 0, h = 0;
+        for (var si = 0; si < spans.length; si++) { var r = spans[si].getBoundingClientRect(); w += r.width / scale; h = Math.max(h, r.height / scale); }
+        fsW = Math.min(fsW, curFs * (availW - colGap * (spans.length - 1)) / w);
+        sumH += h;
+      }
+      var fsH = curFs * (availH - rowGap * (lines.length - 1)) / sumH;
+      var fs = Math.min(fsW, fsH, 3.2 * 16) * 0.995;
+      if (!isFinite(fs) || fs <= 0) continue;
+      roots.style.setProperty('--kr-fs', fs.toFixed(2) + 'px');
+      for (var t = 0; t < 6; t++) {
+        var bad = false;
+        for (var l2 = 0; l2 < lines.length; l2++) {
+          var sp2 = lines[l2].querySelectorAll('.kb-root');
+          var cg = parseFloat(getComputedStyle(lines[l2]).columnGap) || 0;
+          var w2 = 0;
+          for (var s2 = 0; s2 < sp2.length; s2++) { w2 += sp2[s2].getBoundingClientRect().width / scale; }
+          if (w2 + cg * Math.max(0, sp2.length - 1) > availW + 0.3) bad = true;
+        }
+        var hsum = 0;
+        for (var l3 = 0; l3 < lines.length; l3++) {
+          var h3 = 0, sp3 = lines[l3].querySelectorAll('.kb-root');
+          for (var s3 = 0; s3 < sp3.length; s3++) { h3 = Math.max(h3, sp3[s3].getBoundingClientRect().height / scale); }
+          hsum += h3;
+        }
+        if (hsum + rowGap * (lines.length - 1) > availH + 0.3) bad = true;
+        if (!bad) break;
+        fs *= 0.97;
+        roots.style.setProperty('--kr-fs', fs.toFixed(2) + 'px');
+      }
+    }
+  }
+  var _kbFitTimer = 0;
+  window.addEventListener('resize', function () { clearTimeout(_kbFitTimer); _kbFitTimer = setTimeout(fitKeyboardRoots, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { try { fitKeyboardRoots(); } catch (e) {} });
   function kbData() {
     if (typeof WUBI_ROOT_TABLE_06 === 'undefined') return [{}, {}];
     var v = verOf();
@@ -699,22 +885,47 @@
     });
   }
 
+  function kbRootTokenHtml(tok) {
+    if (tok.charAt(0) === '[') return rootHtml(tok.slice(1, -1));
+    return rootHtml(tok);
+  }
   function buildKeyboard() {
     var kb = $('kb');
     if (!kb) return;
     var d = kbData(), table = d[0] || {}, names = d[1] || {};
+    var v = verOf();
     var html = '';
-    KB_LAYOUT.forEach(function (row, ri) {
-      html += '<div class="kb-row' + (ri === 1 ? ' r2' : ri === 2 ? ' r3' : '') + '">';
+    KB_LAYOUT.forEach(function (row) {
+      html += '<div class="kb-row">';
       row.forEach(function (L) {
-        var roots = rootsHtml(table[L] || '');
-        html += '<button class="kb-key" data-k="' + L + '">' +
-          '<span class="kb-pill"><span class="kj">' + (JIANMA[L] || '') + '</span><span class="kl">' + L + '</span><span class="kn">' + (names[L] || (L === 'Z' ? '万能' : '')) + '</span></span>' +
-          '<span class="kb-roots">' + roots + '</span></button>';
+        var keyName = names[L] || '';
+        var area = KB_AREA[L] || '';
+        if (L === 'Z') {
+          html += '<button class="kb-key kb-z" data-k="Z" title="Z 键 · 万能学习键"><span class="kb-z-letter">Z</span><span class="kb-z-label">万能学习键</span></button>';
+          return;
+        }
+        var lines = kbRootLines(L, v, table);
+        var perLine = lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+        var cls = 'kb-roots';
+        if (L === 'N') cls += ' kb-key-n';
+        if (perLine >= 7) cls += ' kb-dense-7';
+        else if (perLine >= 5) cls += ' kb-dense-5';
+        var fs = kbRootFontSize(lines);
+        var rootsStr = lines.map(function (line) {
+          return '<span class="kb-root-line">' + line.map(function (tok) {
+            return '<span class="kb-root' + (KB_KEY_ROOTS.has(tok) ? ' kb-keyroot' : '') + '">' + kbRootTokenHtml(tok) + '</span>';
+          }).join('') + '</span>';
+        }).join('');
+        var zoneCls = area ? ' kb-zone-' + area.charAt(0) : '';
+        html += '<button class="kb-key' + zoneCls + '" data-k="' + L + '" title="' + L + ' 键（' + area + '） 键名：' + keyName + '">' +
+          '<span class="' + cls + '" style="--kr-fs:' + fs + 'rem">' + rootsStr + '</span>' +
+          '<span class="kb-foot"><span class="kb-jm">' + (JIANMA[L] || '') + '</span><span class="kb-name">' + keyName + '</span><span class="kb-code">' + area + L + '</span></span>' +
+          '</button>';
       });
       html += '</div>';
     });
     kb.innerHTML = html;
+    fitKeyboardRoots();
   }
   buildKeyboard();
   $('kb').addEventListener('click', function (e) {
@@ -731,10 +942,17 @@
     var avail = box.clientWidth || (window.innerWidth - 48);
     var gap = slots <= 3 ? 14 : (slots <= 5 ? 8 : 6);
     var size = Math.floor((avail - gap * (slots - 1)) / slots);
+    // 桌面端同时受视口高度约束，避免大字把键盘挤出屏幕
+    if (window.innerWidth > 860) {
+      var maxH = Math.round(Math.max(72, Math.min(200, window.innerHeight * 0.22)));
+      size = Math.min(size, maxH);
+    }
     size = Math.max(34, Math.min(200, size));
     box.style.setProperty('--zi', size + 'px');
     box.style.setProperty('--zgap', gap + 'px');
     box.style.flexWrap = 'nowrap';
+    // 字格尺寸变化会改变键盘可用高度，重新自适应字根字号
+    try { fitKeyboardRoots(); } catch (e) {}
   }
   var fitTimer = null;
   window.addEventListener('resize', function () {
