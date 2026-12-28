@@ -420,8 +420,8 @@ html.theme-light .key.zone-5 { background: #f0ecfb; border-color: #d8cff0; }
     line-height: 1;
 }
 .key-code {
-    font-size: 0.62rem;
-    color: #999;
+    font-size: 0.9rem;
+    color: #bfc3d9;
     font-family: 'Segoe UI', Arial, sans-serif;
     line-height: 1;
     white-space: nowrap;
@@ -502,8 +502,8 @@ body {
 }
 /* 桌面端：字库面板停靠在键盘上方（top/高度由脚本按键盘位置设置），不遮挡键盘 */
 .side-panel.side-dock { top: 8px; transform: none; }
-.side-panel-left.side-dock.collapsed { transform: translateX(-260px); }
-.side-panel-right.side-dock.collapsed { transform: translateX(260px); }
+.side-panel-left.side-dock.collapsed { transform: translateX(calc(-100% - 64px)); }
+.side-panel-right.side-dock.collapsed { transform: translateX(calc(100% + 64px)); }
 .side-panel-header {
     display: flex;
     align-items: center;
@@ -563,7 +563,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 56px;
+    height: 64px;
     border-radius: 8px;
     border: 1.5px solid rgba(100,100,150,0.15);
     background: rgba(30,30,60,0.5);
@@ -579,13 +579,13 @@ body {
     background: rgba(0,188,212,0.12);
 }
 .char-cell-char {
-    font-size: 22px;
+    font-size: 26px;
     color: #eee;
     font-family: 'KaiTi', '楷体', serif;
     line-height: 1.2;
 }
 .char-cell-code {
-    font-size: 9px;
+    font-size: 10px;
     color: #888;
     margin-top: 1px;
 }
@@ -746,33 +746,35 @@ body {
     .info-panel { max-width: 100%; min-width: 0; width: 100%; display: flex; flex-direction: column; }
     .info-panel .info-card:nth-child(2) { order: -1; }  /* 字根着色提到五笔编码前面 */
 
-    /* 键盘缩小 */
-    .wubi-keyboard { padding: 5px; margin-top: 8px; }
-    .keyboard-row { gap: 2px; margin-bottom: 2px; }
-    .wubi-keyboard { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .keyboard-row { justify-content: flex-start; }
-    #kb-row-2 { margin-left: 26px; }
-    #kb-row-3 { margin-left: 78px; }
-    .key { flex: 0 0 52px; min-width: 52px; max-width: 52px; height: 84px; border-width: 1px; padding: 2px 1px; }
+    /* 键盘缩小：三行按视口宽度自适应，无需横向滚动 */
+    .wubi-keyboard { padding: 5px; margin-top: 8px; margin-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+    .keyboard-row { gap: 2px; margin-bottom: 2px; justify-content: flex-start; }
+    #kb-row-2 { margin-left: 5.5%; margin-right: 5.5%; }
+    #kb-row-3 { margin-left: 15.5%; margin-right: 15.5%; }
+    .key { flex: 1 1 0; min-width: 0; max-width: none; width: auto; height: 84px; border-width: 1px; padding: 2px 1px; }
     .key.active { border-width: 2px; }
-    .key-roots { gap: 1px; --kr-fs: 0.6rem !important; }
+    .key-roots { gap: 1px; --kr-fs: 0.6rem; }
     .key-root-line { gap: 1px; }
-    .key-roots.kb-key-n { --kr-fs: 0.54rem !important; }
-    .key-roots.kb-dense-5 { --kr-fs: 0.42rem !important; }
-    .key-roots.kb-dense-7 { --kr-fs: 0.34rem !important; }
+    .key-roots.kb-key-n { --kr-fs: 0.54rem; }
+    .key-roots.kb-dense-5 { --kr-fs: 0.42rem; }
+    .key-roots.kb-dense-7 { --kr-fs: 0.34rem; }
     .key-root { line-height: 1.05; }
-    .key-foot { gap: 2px; }
-    .key-jm { width: 0.72rem; height: 0.72rem; font-size: 0.46rem; }
-    .key-name { font-size: 0.85rem; }
-    .key-code { font-size: 0.34rem; }
-    .key-z-letter { font-size: 0.9rem; }
-    .key-z-label { font-size: 0.36rem; }
+    .key-foot { gap: 0 2px; flex-wrap: wrap; }
+    .key-jm { width: clamp(8px, 2.3vw, 11px); height: clamp(8px, 2.3vw, 11px); font-size: clamp(5.5px, 1.55vw, 7px); }
+    .key-name { font-size: clamp(9px, 2.7vw, 12px); }
+    .key-code { font-size: clamp(5.5px, 1.55vw, 7px); }
+    .key-z-letter { font-size: clamp(11px, 3.2vw, 14px); }
+    .key-z-label { font-size: clamp(4.6px, 1.35vw, 6px); }
 
     /* 字库切换按钮缩小 */
     .lib-toggle { width: 32px; height: 32px; font-size: 14px; top: 6px; right: 6px; }
 
     /* 字库侧边栏手机端窄一些 */
     .side-panel { width: 140px; }
+    /* 桌面放大的字库字格在手机端保持原尺寸 */
+    .char-cell { height: 56px; }
+    .char-cell-char { font-size: 22px; }
+    .char-cell-code { font-size: 9px; }
 
     /* 字根着色区缩小字号和间距 */
     .root-legend li { font-size: 13px; padding: 3px 6px; gap: 6px; }
